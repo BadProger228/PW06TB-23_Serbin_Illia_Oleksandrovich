@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<title>Power Calculator</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:40px;
+}
+
+input{
+display:block;
+margin-bottom:12px;
+padding:8px;
+width:250px;
+}
+
+button{
+padding:10px;
+background:#2E7D32;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+pre{
+background:#f4f4f4;
+padding:15px;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Electric Load Calculator</h2>
+
+<form action="/calculate" method="POST">
+
+<input name="pnGrinder" type="number" step="any"
+placeholder="Pн шліфувального (кВт)">
+
+<input name="kvPolish" type="number" step="any"
+placeholder="kВ полірувального">
+
+<input name="tgSaw" type="number" step="any"
+placeholder="tg φ циркулярної пили">
+
+<button type="submit">Розрахувати</button>
+
+</form>
+
+{{if .}}
+<pre>{{.Text}}</pre>
+{{end}}
+
+</body>
+
+</html>
